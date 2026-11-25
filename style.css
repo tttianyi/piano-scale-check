@@ -1,0 +1,483 @@
+/* ============================================================
+   1. 颜色变量 Color tokens
+   只用黑、白、灰 —— Apple 官网的配色思路
+   Black, white and grays only, like Apple's product pages
+   ============================================================ */
+:root {
+  --bg: #ffffff;            /* 页面背景 page background */
+  --surface: #f5f5f7;       /* 卡片背景（Apple 经典浅灰）card background, Apple's signature light gray */
+  --text: #1d1d1f;          /* 主文字（不是纯黑，更柔和）main text, softer than pure black */
+  --muted: #86868b;         /* 次要文字 secondary text */
+  --line: #d2d2d7;          /* 分隔线 / 白键边框 hairlines, white-key borders */
+
+  --white-key: #ffffff;
+  --white-key-down: #e8e8ed;  /* 白键按下 white key pressed */
+  --black-key: #1d1d1f;
+  --black-key-down: #6e6e73;  /* 黑键按下 black key pressed */
+
+  --seg-bg: #e8e8ed;          /* 分段控件底色 segmented control track */
+  --seg-active: #ffffff;      /* 分段控件选中块 segmented control selected thumb */
+}
+
+/* 系统切到深色模式时自动反转 / Auto-invert when the system is in dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #161617;
+    --text: #f5f5f7;
+    --muted: #86868b;
+    --line: #424245;
+    --white-key: #f5f5f7;
+    --white-key-down: #c7c7cc;
+    --black-key: #000000;
+    --black-key-down: #48484a;
+    --seg-bg: #1d1d1f;
+    --seg-active: #48484a;
+  }
+}
+
+/* ============================================================
+   2. 基础排版 Base typography
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  /* Mac/iPhone 上会用 San Francisco 字体，中文用苹方
+     Uses San Francisco on Apple devices, PingFang for Chinese */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+               "Helvetica Neue", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 980px;          /* Apple 官网常用的内容宽度 Apple's usual content width */
+  margin: 0 auto;
+  padding: 96px 16px 64px;
+}
+
+/* ---------- 标题区 Hero ---------- */
+.hero { text-align: center; margin-bottom: 48px; }
+
+.eyebrow {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+h1 {
+  /* clamp(最小, 随屏宽变化, 最大) —— 手机上自动变小
+     clamp(min, scales with width, max): shrinks on phones */
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.02em;   /* 大字收紧字距，更“Apple” tighter tracking on big type */
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-size: clamp(17px, 2.2vw, 21px);
+  color: var(--muted);
+}
+
+/* ---------- 选择区 Pickers ---------- */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.control-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 主音：一排圆角“药丸”按钮，选中的反色（黑底白字）
+   Root: a row of pill buttons; the selected one is inverted (black on white → white on black) */
+.pills {
+  display: flex;
+  flex-wrap: wrap;             /* 手机上自动换行 wraps on phones */
+  justify-content: center;
+  gap: 8px;
+  max-width: 660px;
+}
+
+.pill {
+  appearance: none;
+  min-width: 44px;             /* 44px 是 Apple 推荐的最小点击尺寸 Apple's minimum tap size */
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.pill:hover { border-color: var(--text); }
+.pill[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+/* 音阶类型：iOS 风格的分段控件 / Scale type: an iOS-style segmented control */
+.segmented {
+  display: flex;
+  width: 100%;
+  max-width: 520px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--seg-bg);
+}
+
+.segmented button {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  padding: 7px 4px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.segmented button[aria-pressed="true"] {
+  background: var(--seg-active);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.pill:focus-visible,
+.segmented button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ---------- 卡片（音阶卡 + 琴键卡共用）Cards, shared by scale + keyboard ---------- */
+.card {
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 40px clamp(16px, 4vw, 48px) 48px;
+}
+.card + .card { margin-top: 16px; }
+
+/* ---------- 音阶卡片 Scale card ---------- */
+.scale-card { text-align: center; }
+
+.scale-title {
+  font-size: clamp(28px, 4.5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.scale-subtitle {
+  margin-top: 4px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+/* ---------- 五线谱 Staff (step 4) ---------- */
+.staff {
+  max-width: 600px;
+  margin: 24px auto 0;
+}
+.staff svg { display: block; overflow: visible; }  /* 万一有符号超出画布也不裁掉 / don't clip glyphs at the edge */
+
+/* VexFlow 默认画黑色。深色模式下整体反色：黑 → 白，灰色谱线 → 深灰
+   VexFlow draws in black. In dark mode invert it: black → white, gray staff lines → dark gray */
+@media (prefers-color-scheme: dark) {
+  .staff svg { filter: invert(1); }
+}
+
+/* 三行对齐的小网格：级数 / 音名 / 全半音
+   A small 3-row grid: degrees / note names / steps */
+.scale-grid {
+  max-width: 600px;
+  margin: 32px auto 0;
+}
+
+/* 8 等分：每个音一列 / 8 equal columns, one per note */
+.row-8 {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+
+/* 7 个步长要落在两个音“之间”，所以左右各缩进半列（100% ÷ 8 ÷ 2 = 6.25%）
+   The 7 steps sit *between* notes, so inset by half a column on each side (100% ÷ 8 ÷ 2 = 6.25%) */
+.row-7 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 6.25%;
+}
+
+.degrees span {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.notes span {
+  margin: 4px 0 10px;
+  font-size: clamp(20px, 4.5vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.steps span {
+  font-size: 12px;
+  color: var(--muted);
+}
+/* 和声小调的 1½ 步是它的“灵魂”，加粗提示 / The 1½ step is harmonic minor's signature, so emphasize it */
+.steps span.wide {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.scale-footnote {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.scale-footnote:empty { display: none; }  /* 没内容就不占位 / take no space when empty */
+
+.readout { text-align: center; margin-bottom: 32px; }
+
+.note-name {
+  display: block;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.note-freq {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;  /* 数字等宽，跳动时不抖 fixed-width digits, no jitter */
+}
+
+/* ============================================================
+   3. 钢琴键盘 Piano keyboard
+   白键用 flex 平均排开；黑键用绝对定位“浮”在白键上面
+   White keys are laid out with flex; black keys float on top via absolute positioning
+   ============================================================ */
+.piano {
+  position: relative;          /* 黑键的定位参照 reference box for black keys */
+  display: flex;
+  height: clamp(140px, 24vw, 220px);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;  /* 手机上去掉双击放大的延迟 no double-tap-zoom delay on phones */
+}
+
+/* 把 <button> 的默认样式清掉 / Reset default <button> styling */
+.key {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key.white {
+  flex: 1;                               /* 每个白键等宽 every white key equal width */
+  position: relative;
+  background: var(--white-key);
+  border: 1px solid var(--line);
+  border-left-width: 0;                  /* 相邻白键不要双边框 avoid double borders */
+  border-radius: 0 0 8px 8px;
+  transition: background-color 0.12s ease;
+}
+.key.white:first-child { border-left-width: 1px; }
+.key.white.down { background: var(--white-key-down); }
+
+.key.black {
+  position: absolute;
+  top: 0;
+  height: 62%;
+  z-index: 1;                            /* 盖在白键上面 sit above white keys */
+  background: var(--black-key);
+  border-radius: 0 0 6px 6px;
+  transition: background-color 0.12s ease;
+}
+.key.black.down { background: var(--black-key-down); }
+
+/* 白键底部的小标签（只给 C 键）/ Small label at the bottom of C keys */
+.key-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* 有音阶圆点时就不显示 C4 这种小标签，避免重叠 / Hide the C4-style label when a scale dot is shown */
+.key.in-scale .key-label { display: none; }
+
+/* ---------- 音阶圆点 Scale markers (step 3) ----------
+   琴键本身在深浅模式下都是“白键浅、黑键深”，所以圆点颜色写死，不跟主题变
+   Keys stay light/dark in both themes, so marker colors are fixed, not themed */
+.marker {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);   /* 水平居中 center horizontally */
+  width: 78%;
+  max-width: 30px;
+  aspect-ratio: 1;               /* 正圆 perfect circle */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(9px, 1.3vw, 12px);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;          /* 点圆点等于点琴键 clicks pass through to the key */
+}
+
+/* 白键上：深色圆点 / On white keys: dark dot */
+.key.white .marker { background: #1d1d1f; color: #ffffff; }
+/* 黑键上：浅色圆点 / On black keys: light dot */
+.key.black .marker { background: #f5f5f7; color: #1d1d1f; bottom: 8px; width: 86%; }
+
+/* 主音多一圈描边，一眼就能找到 / The root gets an extra ring so it stands out */
+.key.white.is-root .marker { box-shadow: 0 0 0 2px var(--white-key), 0 0 0 3.5px #1d1d1f; }
+.key.black.is-root .marker { box-shadow: 0 0 0 2px var(--black-key), 0 0 0 3.5px #f5f5f7; }
+
+/* 手机上琴键太窄，圆点里放不下字，只留圆点（音名在上面的卡片里看）
+   On phones the keys are too narrow for text, so show plain dots (names are in the card above) */
+@media (max-width: 560px) {
+  .marker { font-size: 0; width: 10px !important; bottom: 8px; }
+}
+
+/* ---------- 和弦模式下的键盘 Keyboard in chord mode (step 5) ---------- */
+/* 隐藏音阶圆点，只留和弦圆点 / Hide scale dots; only chord dots remain */
+.piano.chord-mode .marker:not(.chord-marker) { display: none; }
+.key.in-chord .key-label { display: none; }
+/* 和弦音的键染一点灰，离远了也看得出来 / Tint chord keys so they read from a distance */
+.key.white.in-chord { background: var(--white-key-down); }
+.key.black.in-chord { background: var(--black-key-down); }
+
+/* ---------- 播放按钮 Play button (step 3) ---------- */
+.play-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);       /* 反色：浅色模式黑底，深色模式白底 inverted per theme */
+  color: var(--bg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.play-btn:hover { opacity: 0.85; }
+.play-btn svg { width: 12px; height: 12px; fill: currentColor; }
+.play-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* 键盘获得焦点时的描边（Tab 键操作时可见）/ Focus ring for keyboard users */
+.key:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -4px;
+}
+
+/* ============================================================
+   4. 和弦卡片 Chord card (step 5)
+   ============================================================ */
+.chord-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card-title {
+  font-size: clamp(24px, 3.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.muted { color: var(--muted); font-weight: 600; }
+
+/* 小号分段控件（只有两个选项）/ A narrower segmented control for two options */
+.segmented.compact { width: auto; min-width: 200px; }
+
+/* 7 个和弦块：宽屏一行 7 个，手机 4 + 3 / 7 tiles: one row on wide screens, 4 + 3 on phones */
+/* minmax(0, 1fr)：强制每列等宽。只写 1fr 的话，长名字（G♯m(maj7)）会把那一列撑宽
+   minmax(0, 1fr) forces equal columns; plain 1fr lets long names (G♯m(maj7)) stretch their column */
+.chord-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .chord-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .chord-symbol { font-size: 15px !important; }
+}
+
+.chord-tile {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 4px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--bg);          /* 灰卡片上的白块 white tiles on the gray card */
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+.chord-tile:active { transform: scale(0.97); }   /* 按下时微微缩小 slight shrink on press */
+.chord-tile:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.chord-roman  { font-size: 13px; font-weight: 600; color: var(--muted); }
+.chord-symbol { font-size: clamp(17px, 2.2vw, 22px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.chord-notes  { font-size: 12px; color: var(--muted); }
+
+/* 选中的和弦反色 / Selected chord is inverted */
+.chord-tile[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.chord-tile[aria-pressed="true"] .chord-roman,
+.chord-tile[aria-pressed="true"] .chord-notes { color: inherit; opacity: 0.7; }
+
+.chord-hint {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
