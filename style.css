@@ -481,3 +481,15 @@ h1 {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* ============================================================
+   5. 页脚 Footer (step 6)
+   ============================================================ */
+.footer {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer a:hover { color: var(--text); }

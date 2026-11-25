@@ -1,0 +1,13 @@
+<!-- 网站图标：深色圆角方块里三个白键 + 两个黑键 / Site icon: three white keys + two black keys on a dark tile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#1d1d1f"/>
+  <g fill="#f5f5f7">
+    <rect x="6"    y="7" width="6.2" height="18" rx="1.5"/>
+    <rect x="12.9" y="7" width="6.2" height="18" rx="1.5"/>
+    <rect x="19.8" y="7" width="6.2" height="18" rx="1.5"/>
+  </g>
+  <g fill="#1d1d1f">
+    <rect x="10.4" y="7" width="4" height="10.5" rx="1"/>
+    <rect x="17.3" y="7" width="4" height="10.5" rx="1"/>
+  </g>
+</svg>

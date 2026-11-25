@@ -5,6 +5,14 @@
   <!-- 让手机按屏幕宽度显示，不缩小 / Render at device width on phones -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Piano Scales</title>
+  <!-- 搜索引擎 / 分享链接时显示的简介 / Summary shown by search engines and link previews -->
+  <meta name="description" content="Every major and minor scale on a piano keyboard and staff, with chords. Tap to hear. 钢琴音阶、五线谱与和弦。">
+  <!-- 手机浏览器顶栏颜色，跟随深浅模式 / Phone browser bar color, per light/dark mode -->
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <!-- “添加到主屏幕”时的名字 / Name used for "Add to Home Screen" -->
+  <meta name="apple-mobile-web-app-title" content="Scales">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -68,6 +76,12 @@
       <div id="chord-grid" class="chord-grid"></div>
       <p class="chord-hint">点和弦听声音，键盘上会标出来 · Tap a chord to hear it on the keyboard.</p>
     </section>
+
+    <!-- 页脚：致谢 + 源码链接 / Footer: credits + source link -->
+    <footer class="footer">
+      Sound by Web Audio · Notation by <a href="https://www.vexflow.com">VexFlow</a> ·
+      <a href="https://github.com/tttianyi/piano-scale">Source</a>
+    </footer>
 
   </main>
 
