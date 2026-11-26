@@ -39,11 +39,30 @@ let audioCtx = null;
 // Browsers only allow audio after a user gesture, so create the context on first click
 function getAudio() {
   if (!audioCtx) {
+    // iPhone：默认会被“静音键”静音，设成 playback 后静音模式下也能出声（iOS 16.4+）
+    // iPhone: web audio is muted by the silent switch by default; 'playback' lets it sound anyway (iOS 16.4+)
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   }
   if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
+
+// iPhone 上只有“手指抬起 / 点击”才算有效手势，按下 (pointerdown) 不算，
+// 所以在这些事件里解锁一次声音：播放一个极短的静音片段，之后就一直能响了
+// On iPhone only touchend / click count as a user gesture (pointerdown doesn't),
+// so unlock audio there once by playing a tiny silent buffer; after that sound works
+function unlockAudio() {
+  const ctx = getAudio();
+  const src = ctx.createBufferSource();
+  src.buffer = ctx.createBuffer(1, 1, 22050);
+  src.connect(ctx.destination);
+  src.start(0);
+  if (ctx.state === 'running') {
+    ['touchend', 'click', 'keydown'].forEach(t => document.removeEventListener(t, unlockAudio, true));
+  }
+}
+['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlockAudio, true));
 
 function playNote(freq) {
   const ctx = getAudio();
