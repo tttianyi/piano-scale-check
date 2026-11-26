@@ -117,6 +117,14 @@ function render() {
 
   // ⑦ 和弦卡片 / Chord card
   renderChords(scale);
+
+  // ⑧ 五度圈高亮（函数在 circle.js 里）/ Circle-of-fifths highlight (function lives in circle.js)
+  renderCircle(scale);
+
+  // ⑨ 顶部悬浮条：调名 + 中文 + 调号 / Sticky bar: key name + Chinese name + key signature
+  keybarTitle.textContent = titleEl.textContent;
+  keybarSig.textContent   = circleSignature(circlePos(scale));
+  keybarSub.textContent   = subtitleEl.textContent;
 }
 
 
@@ -270,6 +278,34 @@ function deselectChord() {
   chordTiles.forEach(tile => tile.setAttribute('aria-pressed', 'false'));
   clearChordOnPiano();
 }
+
+// ------------------------------------------------------------
+// 6. 顶部悬浮条 Sticky key bar
+//    选择按钮滑出屏幕顶部时出现，滑回来就收起
+//    Slides in when the pickers scroll off the top, hides when they come back
+// ------------------------------------------------------------
+const keybarEl     = document.getElementById('keybar');
+const keybarTitle  = document.getElementById('keybar-title');
+const keybarSig    = document.getElementById('keybar-sig');
+const keybarSub    = document.getElementById('keybar-sub');
+const keybarChange = document.getElementById('keybar-change');
+const controlsEl   = document.querySelector('.controls');
+
+// IntersectionObserver：浏览器告诉我们某个元素是否在屏幕里，不用自己监听滚动
+// IntersectionObserver: the browser tells us whether an element is on screen, no scroll listener needed
+new IntersectionObserver(([entry]) => {
+  // 只有“在屏幕上方”才显示；在下方（还没滑到）不算
+  // Show only when the pickers are above the screen, not below it
+  const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+  keybarEl.classList.toggle('show', show);
+  keybarEl.setAttribute('aria-hidden', !show);
+  keybarChange.tabIndex = show ? 0 : -1;
+}).observe(controlsEl);
+
+// 点“换调”平滑滚回选择按钮 / "Change" smoothly scrolls back to the pickers
+keybarChange.addEventListener('click', () => {
+  controlsEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
 
 // 页面打开时先画一次 / Draw once on page load
 render();

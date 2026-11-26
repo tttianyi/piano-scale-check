@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 顶部悬浮条：往下滑、看不到选择按钮时出现，一直显示当前调
+       Sticky key bar: appears once the pickers scroll away, so the current key is always visible -->
+  <div id="keybar" class="keybar" aria-hidden="true">
+    <div class="keybar-inner">
+      <div class="keybar-key">
+        <span id="keybar-title" class="keybar-title"></span>
+        <span id="keybar-sig" class="keybar-sig"></span>
+        <span id="keybar-sub" class="keybar-sub"></span>
+      </div>
+      <button id="keybar-change" class="keybar-change" type="button" tabindex="-1">换调 · Change</button>
+    </div>
+  </div>
+
   <main class="page">
 
     <!-- 顶部标题区（Apple 风格大标题）/ Hero section with a big Apple-style headline -->
@@ -77,6 +90,14 @@
       <p class="chord-hint">点和弦听声音，键盘上会标出来 · Tap a chord to hear it on the keyboard.</p>
     </section>
 
+    <!-- 五度圈：点一格切换调，并播放主和弦 / Circle of fifths: tap a slot to switch key and hear its tonic chord -->
+    <section class="card circle-card">
+      <h2 class="card-title">Circle of Fifths <span class="muted">· 五度圈</span></h2>
+      <div id="circle" class="circle"></div>
+      <p class="chord-hint">顺时针每格升五度 · 灰色的 6 格是这个调的主要和弦<br>
+        Each step clockwise is a fifth up. The shaded six are the key's main chords.</p>
+    </section>
+
     <!-- 页脚：致谢 + 源码链接 / Footer: credits + source link -->
     <footer class="footer">
       Sound by Web Audio · Notation by <a href="https://www.vexflow.com">VexFlow</a> ·
@@ -93,6 +114,7 @@
   <script src="chords.js"></script>
   <script src="piano.js"></script>
   <script src="staff.js"></script>
+  <script src="circle.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

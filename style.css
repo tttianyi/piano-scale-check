@@ -17,6 +17,7 @@
 
   --seg-bg: #e8e8ed;          /* 分段控件底色 segmented control track */
   --seg-active: #ffffff;      /* 分段控件选中块 segmented control selected thumb */
+  --tint: #e8e8ed;            /* 五度圈相关调的底色 circle-of-fifths related-key fill */
 }
 
 /* 系统切到深色模式时自动反转 / Auto-invert when the system is in dark mode */
@@ -33,6 +34,7 @@
     --black-key-down: #48484a;
     --seg-bg: #1d1d1f;
     --seg-active: #48484a;
+    --tint: #2c2c2e;
   }
 }
 
@@ -483,7 +485,101 @@ h1 {
 }
 
 /* ============================================================
-   5. 页脚 Footer (step 6)
+   5. 顶部悬浮条 Sticky key bar
+      Apple 产品页那种半透明磨砂条 / The frosted translucent bar from Apple's product pages
+   ============================================================ */
+.keybar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transform: translateY(-100%);           /* 平时藏在屏幕上方 hidden above the screen */
+  transition: transform 0.3s ease;
+}
+.keybar.show { transform: translateY(0); }
+@media (prefers-color-scheme: dark) {
+  .keybar { background: rgba(22, 22, 23, 0.72); border-bottom-color: rgba(255, 255, 255, 0.1); }
+}
+
+.keybar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.keybar-key { display: flex; align-items: baseline; gap: 10px; min-width: 0; white-space: nowrap; }
+.keybar-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.keybar-sig   { font-size: 13px; font-weight: 600; color: var(--muted); }
+.keybar-sub   { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+/* 手机上放不下中文名就不显示，调号保留 / On phones drop the Chinese name, keep the key signature */
+@media (max-width: 480px) { .keybar-sub { display: none; } }
+
+/* 右边的小胶囊按钮（反色）/ Small inverted pill on the right */
+.keybar-change {
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.keybar-change:hover { opacity: 0.85; }
+
+/* ============================================================
+   6. 五度圈 Circle of fifths
+   ============================================================ */
+.circle-card .card-title { margin-bottom: 24px; }
+.circle { max-width: 460px; margin: 0 auto; }
+.circle-svg { display: block; width: 100%; height: auto; font-family: inherit; }
+
+/* 每一格：白底，格子之间用卡片的灰色描边隔开 / Each slot: white fill, separated by card-gray strokes */
+.wedge { cursor: pointer; outline: none; }
+.wedge path {
+  fill: var(--bg);
+  stroke: var(--surface);
+  stroke-width: 3;
+  transition: fill 0.2s;
+}
+.wedge text {
+  fill: var(--text);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;   /* 点文字也算点格子 / clicks on text go to the slot */
+  transition: fill 0.2s;
+}
+.w-name { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.w-name.long { font-size: 13px; }
+.minor .w-name { font-size: 15px; font-weight: 500; }
+.minor .w-name.long { font-size: 10px; }
+.w-sig { font-size: 11px; fill: var(--muted) !important; }
+
+.wedge:hover path { fill: var(--tint); }
+.wedge.related path { fill: var(--tint); }
+/* 选中的格反色 / Selected slot is inverted */
+.wedge.selected path { fill: var(--text); }
+.wedge.selected text { fill: var(--bg); }
+.wedge.selected .w-sig { fill: var(--bg) !important; opacity: 0.7; }
+.wedge:focus-visible path { stroke: var(--text); }
+
+/* 中间的调号 / Key signature in the middle */
+.c-sig, .c-cap { fill: var(--text); text-anchor: middle; dominant-baseline: middle; }
+.c-sig { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+.c-cap { font-size: 12px; fill: var(--muted); }
+
+/* ============================================================
+   7. 页脚 Footer (step 6)
    ============================================================ */
 .footer {
   margin-top: 48px;
