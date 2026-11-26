@@ -3,7 +3,7 @@
 Every major and minor scale on a piano keyboard and a staff, with its chords. Tap to hear.
 所有大调、小调音阶的键盘图和五线谱，以及每个音阶的和弦，点一下就能听。
 
-**Live site 在线访问:** https://tttianyi.github.io/piano-scale/
+**Live site 在线访问:** https://tttianyi.github.io/piano-scale-check/
 
 ## Features 功能
 
